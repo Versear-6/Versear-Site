@@ -3,345 +3,1101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Versear - 関西大学総合情報学部公認プログラミングサークル</title>
+  <title>Versear | 関西大学 プログラミングサークル</title>
+  <meta name="description" content="関西大学総合情報学部・高槻キャンパスを拠点とするプログラミングサークル「Versear」の公式ウェブサイト。">
 
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <!-- Fonts: Chakra Petch (Mechanical/Industrial), JetBrains Mono, Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome Icons -->
+  <!-- FontAwesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          },
           colors: {
-            versear: {
-              bg: '#080a12',
-              card: '#0d1121',
-              cardHover: '#13192e',
-              border: 'rgba(255, 255, 255, 0.08)',
-              blue: '#38bdf8',
-              purple: '#a855f7',
-              pink: '#ec4899',
+            mech: {
+              black: '#06080c',
+              dark: '#0a0e16',
+              surface: '#111724',
+              panel: '#161f30',
+              border: '#23324a',
+              'border-bright': '#3a5175',
+              cyan: '#00f0ff',
+              'cyan-dim': '#0099aa',
+              silver: '#cbd5e1',
+              steel: '#64748b',
+              amber: '#f59e0b',
             }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            tech: ['"Chakra Petch"', 'sans-serif'],
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 20px rgba(0, 240, 255, 0.4)',
+            'cyan-intense': '0 0 35px rgba(0, 240, 255, 0.7)',
+            'panel-deep': '0 20px 45px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
           }
         }
       }
     }
   </script>
 
-  <!-- Custom Dark Neon CSS Styling -->
+  <!-- GSAP & ScrollTrigger CDN for Smooth Mechanical Parallax -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <style>
-    body {
-      background-color: #080a12;
-      color: #e2e8f0;
+    /* Mechanical / Industrial Styles & Textures */
+    :root {
+      --cyan-neon: #00f0ff;
+    }
+
+    /* Industrial Blueprint Grid Background */
+    .bg-mech-grid {
+      background-size: 60px 60px, 15px 15px;
       background-image: 
-        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 80% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
-      background-attachment: fixed;
+        linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
 
-    .text-gradient-versear {
-      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #ec4899 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Hexagonal Mesh Texture Overlay */
+    .bg-hex-mesh {
+      background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1.5px, transparent 0);
+      background-size: 24px 24px;
     }
 
-    .glass-card {
-      background: rgba(13, 17, 33, 0.75);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-      transition: all 0.3s ease;
+    /* Industrial Chamfered Corners */
+    .mech-cut-corners {
+      clip-path: polygon(
+        14px 0, 
+        calc(100% - 14px) 0, 
+        100% 14px, 
+        100% calc(100% - 14px), 
+        calc(100% - 14px) 100%, 
+        14px 100%, 
+        0 calc(100% - 14px), 
+        0 14px
+      );
     }
 
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.25);
-      box-shadow: 0 12px 35px -8px rgba(56, 189, 248, 0.12);
+    .mech-cut-top-right {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
     }
 
-    ::-webkit-scrollbar {
-      width: 8px;
+    .mech-cut-btn {
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     }
-    ::-webkit-scrollbar-track {
-      background: #080a12;
+
+    /* Mechanical Glass Panels */
+    .mech-panel {
+      background: linear-gradient(135deg, rgba(17, 23, 36, 0.88) 0%, rgba(10, 14, 22, 0.96) 100%);
+      border: 1px solid #23324a;
+      backdrop-filter: blur(14px);
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
+
+    .mech-panel:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    }
+
+    /* Rivet / Hex Bolt Graphic */
+    .mech-bolt {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3a5175;
+      box-shadow: inset 0 1px 1px #000, 0 1px 1px rgba(255, 255, 255, 0.3);
+      position: relative;
+    }
+    .mech-bolt::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 1px;
+      background: #000;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Dark Mode Filter for Google Map */
+    .dark-map iframe {
+      filter: invert(90%) hue-rotate(180deg) contrast(1.15) brightness(0.92);
+      border-radius: 0.5rem;
+    }
+
+    /* Smooth Will-Change for Hardware Acceleration */
+    .parallax-layer {
+      will-change: transform;
+      transform-style: preserve-3d;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500 selection:text-black min-h-screen flex flex-col">
+<body class="bg-mech-black text-slate-200 font-sans antialiased selection:bg-mech-cyan selection:text-black overflow-x-hidden relative">
 
-  <!-- Navigation Header -->
-  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#080a12]/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 group">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-          V
+  <!-- ================= DYNAMIC MECHANICAL PARALLAX BACKGROUND SYSTEM ================= -->
+  <div id="mech-parallax-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    
+    <!-- Layer 0: Industrial Blueprint Grid -->
+    <div id="layer-grid" class="absolute inset-0 bg-mech-grid opacity-75 parallax-layer"></div>
+    <div class="absolute inset-0 bg-hex-mesh opacity-40"></div>
+
+    <!-- Ambient Steel & Cyan Light Sources -->
+    <div id="ambient-cyan-1" class="absolute -top-40 -left-40 w-[42rem] h-[42rem] bg-mech-cyan/[0.08] rounded-full blur-[160px] parallax-layer"></div>
+    <div id="ambient-blue-2" class="absolute top-1/2 -right-40 w-[45rem] h-[45rem] bg-[#0284c7]/[0.09] rounded-full blur-[180px] parallax-layer"></div>
+    <div id="ambient-cyan-3" class="absolute -bottom-40 left-1/4 w-[38rem] h-[38rem] bg-mech-cyan/[0.06] rounded-full blur-[160px] parallax-layer"></div>
+
+    <!-- Layer 1: Massive Technical Gear 1 (左上: 巨大メカニック歯車) -->
+    <div id="gear-large-top-left" class="absolute -top-32 -left-36 w-[560px] h-[560px] text-mech-cyan/[0.12] parallax-layer">
+      <svg viewBox="0 0 200 200" class="w-full h-full" fill="currentColor">
+        <path d="M92 4h16l2 14 8 2 10-10 12 10-6 13 6 6 14-4 6 15-11 9 3 8 14 3 1 16-14 4 1 8 13 8-5 15-13-5-6 6 8 12-10 12-13-7-7 5 3 14h-16l-2-14-8-2-10 10-12-10 6-13-6-6-14 4-6-15 11-9-3-8-14-3-1-16 14-4-1-8-13-8 5-15 13 5 6-6-8-12 10-12 13 7 7-5z" opacity="0.6"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,4"/>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="100" y1="32" x2="100" y2="168" stroke="currentColor" stroke-width="3"/>
+        <line x1="32" y1="100" x2="168" y2="100" stroke="currentColor" stroke-width="3"/>
+        <line x1="52" y1="52" x2="148" y2="148" stroke="currentColor" stroke-width="2"/>
+        <line x1="52" y1="148" x2="148" y2="52" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="16" fill="currentColor" fill-opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Layer 2: Medium Counter-Rotating Gear 2 (右上) -->
+    <div id="gear-mid-top-right" class="absolute top-28 -right-28 w-[420px] h-[420px] text-mech-cyan/[0.14] parallax-layer">
+      <svg viewBox="0 0 200 200" class="w-full h-full" fill="currentColor">
+        <path d="M90 6h20l3 15 11 4 13-9 14 14-9 13 4 11 15 3v20l-15 3-4 11 9 13-14 14-13-9-11 4-3 15H90l-3-15-11-4-13 9-14-14 9-13-4-11-15-3v-20l15-3 4-11-9-13 14-14 13 9 11-4z" opacity="0.7"/>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="100" cy="100" r="28" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="100" cy="55" r="4" fill="currentColor"/>
+        <circle cx="100" cy="145" r="4" fill="currentColor"/>
+        <circle cx="55" cy="100" r="4" fill="currentColor"/>
+        <circle cx="145" cy="100" r="4" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Layer 3: Central Mechanical Gyroscope / Compass Dial (中央) -->
+    <div id="gyro-center" class="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] text-mech-cyan/[0.07] parallax-layer">
+      <svg viewBox="0 0 400 400" class="w-full h-full" fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="190" stroke-width="1.5" stroke-dasharray="2,6"/>
+        <circle cx="200" cy="200" r="180" stroke-width="2"/>
+        <circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="12,4"/>
+        <circle cx="200" cy="200" r="120" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="85" stroke-width="2" stroke-dasharray="1,5"/>
+        <circle cx="200" cy="200" r="50" stroke-width="1"/>
+        <line x1="200" y1="10" x2="200" y2="390" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="200" x2="390" y2="200" stroke-width="1" opacity="0.5"/>
+        <line x1="65" y1="65" x2="335" y2="335" stroke-width="1" opacity="0.3"/>
+        <line x1="65" y1="335" x2="335" y2="65" stroke-width="1" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Layer 4: Interconnected Gear Train (左下) -->
+    <div id="gear-train-bottom-left" class="absolute bottom-16 -left-20 w-[480px] h-[480px] text-mech-cyan/[0.12] parallax-layer">
+      <svg viewBox="0 0 200 200" class="w-full h-full" fill="currentColor">
+        <path d="M92 8h16l2 13 9 3 11-8 12 11-7 12 6 8 13-1 4 16-12 7 2 9 14 6-2 16-14 2-1 9 10 11-9 14-13-4-7 7 4 13-15 7-7-11-9 2-4 13h-16l-2-13-9-3-11 8-12-11 7-12-6-8-13 1-4-16 12-7-2-9-14-6 2-16 14-2 1-9-10-11 9-14 13 4 7-7-4-13 15-7 7 11 9-2z" opacity="0.55"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="100,50 143,125 57,125" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="12" fill="currentColor" fill-opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Layer 5: Circuit Board Traces -->
+    <div id="circuit-traces" class="absolute inset-0 text-mech-cyan/[0.1] parallax-layer">
+      <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 800" fill="none" stroke="currentColor">
+        <path d="M0,150 L250,150 L320,220 L700,220 L760,280 L1200,280" stroke-width="1.5"/>
+        <circle cx="250" cy="150" r="4" fill="currentColor"/>
+        <circle cx="700" cy="220" r="4" fill="currentColor"/>
+        <circle cx="760" cy="280" r="4" fill="currentColor"/>
+        <path d="M1200,550 L950,550 L880,480 L450,480 L380,410 L0,410" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <circle cx="950" cy="550" r="4" fill="currentColor"/>
+        <circle cx="450" cy="480" r="4" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Layer 6: Floating HUD Markers -->
+    <div class="absolute inset-0 font-tech text-mech-cyan/40 text-[10px] select-none">
+      <div id="hud-marker-1" class="absolute top-28 left-6 flex items-center gap-2 parallax-layer">
+        <i class="fa-solid fa-crosshairs text-mech-cyan"></i>
+        <span>LOCATION : TAKATSUKI-CAMPUS_BUILDING-F // BEGINVERS_WELCOME</span>
+      </div>
+      <div id="hud-marker-2" class="absolute bottom-28 right-8 flex items-center gap-2 parallax-layer">
+        <span>LET'S_LEARN_TOGETHER</span>
+        <i class="fa-solid fa-circle-notch animate-spin text-mech-cyan"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 1. HEADER ================= -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-mech-black/85 border-b border-mech-border transition-all duration-300">
+    <div class="bg-mech-dark/90 border-b border-white/5 px-4 sm:px-8 py-1 hidden sm:flex items-center justify-between text-[11px] font-tech text-mech-steel">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-mech-cyan animate-ping"></span>
+          <span class="text-mech-cyan font-mono font-semibold">UNIT: KANSAI UNIV // TAKATSUKI CAMPUS BLDG-F</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <a href="#" class="flex items-center gap-3.5 group focus:outline-none focus:ring-1 focus:ring-mech-cyan p-1">
+          <div class="relative w-11 h-11 bg-mech-surface border border-mech-border group-hover:border-mech-cyan transition-colors flex items-center justify-center mech-cut-corners shadow-panel-deep">
+            <div class="absolute inset-0 bg-mech-cyan/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <svg class="w-6 h-6 text-mech-cyan transform group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke-dasharray="1 1" class="opacity-60" />
+              <path d="M12 6L18 10V14L12 18L6 14V10L12 6Z" fill="currentColor" fill-opacity="0.15" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            </svg>
+            <div class="absolute top-0.5 right-0.5 w-1 h-1 bg-mech-cyan"></div>
+            <div class="absolute bottom-0.5 left-0.5 w-1 h-1 bg-mech-cyan"></div>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-tech font-bold tracking-wider text-white group-hover:text-mech-cyan transition-colors">
+                Versear
+              </span>
+            </div>
+            <span class="text-[10px] font-mono text-mech-steel tracking-widest uppercase -mt-0.5">
+              KANSAI UNIV PROGRAMMING CLUB
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#about" class="group flex items-center gap-1.5 text-sm font-tech tracking-wider text-slate-300 hover:text-mech-cyan transition-colors py-2 relative">
+            <span class="text-[11px] font-mono text-mech-cyan opacity-60 group-hover:opacity-100">//01</span>
+            <span class="font-medium">概要</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-mech-cyan transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#activities" class="group flex items-center gap-1.5 text-sm font-tech tracking-wider text-slate-300 hover:text-mech-cyan transition-colors py-2 relative">
+            <span class="text-[11px] font-mono text-mech-cyan opacity-60 group-hover:opacity-100">//02</span>
+            <span class="font-medium">活動</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-mech-cyan transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#join" class="group flex items-center gap-1.5 text-sm font-tech tracking-wider text-slate-300 hover:text-mech-cyan transition-colors py-2 relative">
+            <span class="text-[11px] font-mono text-mech-cyan opacity-60 group-hover:opacity-100">//03</span>
+            <span class="font-medium">参加</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-mech-cyan transition-all duration-300 group-hover:w-full"></span>
+          </a>
+
+          <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" 
+             class="relative inline-flex items-center gap-2.5 px-5 py-2.5 font-tech text-xs font-bold tracking-wider text-mech-cyan bg-mech-surface border border-mech-cyan/40 hover:border-mech-cyan hover:bg-mech-cyan/10 mech-cut-btn transition-all duration-200 group shadow-lg shadow-black">
+            <i class="fa-brands fa-discord text-sm"></i>
+            <span>DISCORD_CONNECT</span>
+            <i class="fa-solid fa-angle-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Toggle -->
+        <div class="flex md:hidden">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Toggle Navigation"
+                  class="p-2.5 bg-mech-surface border border-mech-border text-mech-cyan hover:border-mech-cyan transition-colors mech-cut-btn focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars-staggered text-lg"></i>
+          </button>
         </div>
-        <span class="text-xl font-bold font-display tracking-tight text-white">Versear</span>
-        <span class="text-xs text-slate-500 font-mono hidden sm:inline ml-1">/ 関西大学</span>
-      </a>
 
-      <!-- Menu Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-cyan-400 transition-colors">概要</a>
-        <a href="#activities" class="hover:text-cyan-400 transition-colors">活動</a>
-        <a href="#join" class="hover:text-cyan-400 transition-colors">参加</a>
-      </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-mech-border bg-mech-black/95 backdrop-blur-xl px-4 py-6 space-y-3 font-tech">
+      <div class="text-[10px] font-mono text-mech-steel px-3 pb-2 border-b border-mech-border">
+        // SYSTEM NAVIGATION
+      </div>
+      <a href="#about" class="mobile-nav-link flex items-center justify-between px-4 py-3 bg-mech-dark/70 border border-mech-border hover:border-mech-cyan text-slate-200 hover:text-mech-cyan">
+        <span class="flex items-center gap-2">
+          <span class="text-mech-cyan font-mono text-xs">01</span>
+          <span>概要 (ABOUT)</span>
+        </span>
+        <i class="fa-solid fa-chevron-right text-xs text-mech-steel"></i>
+      </a>
+      <a href="#activities" class="mobile-nav-link flex items-center justify-between px-4 py-3 bg-mech-dark/70 border border-mech-border hover:border-mech-cyan text-slate-200 hover:text-mech-cyan">
+        <span class="flex items-center gap-2">
+          <span class="text-mech-cyan font-mono text-xs">02</span>
+          <span>活動 (ACTIVITIES)</span>
+        </span>
+        <i class="fa-solid fa-chevron-right text-xs text-mech-steel"></i>
+      </a>
+      <a href="#join" class="mobile-nav-link flex items-center justify-between px-4 py-3 bg-mech-dark/70 border border-mech-border hover:border-mech-cyan text-slate-200 hover:text-mech-cyan">
+        <span class="flex items-center gap-2">
+          <span class="text-mech-cyan font-mono text-xs">03</span>
+          <span>参加 (JOIN)</span>
+        </span>
+        <i class="fa-solid fa-chevron-right text-xs text-mech-steel"></i>
+      </a>
+      <div class="pt-2">
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2.5 w-full py-3 bg-mech-cyan text-black font-tech font-bold text-sm tracking-wider mech-cut-btn">
+          <i class="fa-brands fa-discord"></i>
+          <span>DISCORDに参加する</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 space-y-20 py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
-
-    <!-- Hero Section -->
-    <section class="text-center pt-8 md:pt-14 pb-4 space-y-8 relative">
+  <!-- ================= 2. メインビジュアル / ファーストビュー (MV - 中央配置 & Versear表記) ================= -->
+  <section id="hero" class="relative min-h-[calc(100dvh-5rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 overflow-hidden">
+    
+    <div class="max-w-4xl mx-auto w-full relative z-10 flex flex-col items-center justify-center text-center will-change-transform space-y-6" id="hero-text-container">
       
-      <!-- Top Tag Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-        関西大学 プログラミングサークル
+      <!-- Industrial Technical Badge -->
+      <div class="inline-flex items-center gap-3 px-4 py-1.5 bg-mech-panel/90 border border-mech-border text-xs font-tech tracking-wider text-slate-300 mech-cut-corners shadow-panel-deep">
+        <span class="w-2 h-2 rounded-none bg-mech-cyan shadow-cyan-glow"></span>
+        <span class="text-mech-cyan font-mono">// SUB_UNIT:</span>
+        <span class="font-semibold text-white">関西大学 プログラミングサークル</span>
       </div>
 
-      <!-- Main Title -->
-      <div class="space-y-3">
-        <h1 class="text-6xl sm:text-7xl md:text-8xl font-black font-display tracking-tight text-gradient-versear filter drop-shadow-lg">
-          Versear
+      <!-- メインタイトル：「Versear」（中央配置） -->
+      <div class="relative">
+        <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-tech font-bold tracking-tight text-white leading-none">
+          <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-white via-mech-silver to-slate-300">
+            Versear
+            <span class="absolute -inset-2 -z-10 blur-2xl opacity-30 bg-mech-cyan"></span>
+          </span>
         </h1>
-        <p class="text-xs sm:text-sm font-mono text-slate-400 tracking-wider">
-          Versear Programming university club
-        </p>
-      </div>
-    </section>
-
-    <!-- 01 概要 Section -->
-    <section id="about" class="space-y-6">
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">01</span>
-        <h2 class="text-2xl font-bold text-white tracking-tight">概要</h2>
-        <div class="h-px bg-white/10 flex-1 ml-2"></div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Circle Info -->
-        <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-          <div class="space-y-3">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-laptop-code text-cyan-400"></i>
-              関西大学総合情報学部公認のサークル
+      <!-- Action / CTA Buttons -->
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <a href="#join" 
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-mech-cyan hover:bg-white text-black font-tech font-bold text-sm tracking-wider mech-cut-btn shadow-cyan-glow hover:shadow-cyan-intense transition-all duration-300 transform hover:-translate-y-0.5">
+          <i class="fa-brands fa-discord text-base"></i>
+          <span>サークルに参加する</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <a href="#about" 
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-mech-panel hover:bg-mech-surface border border-mech-border hover:border-mech-cyan/60 text-slate-200 font-tech font-semibold text-sm tracking-wider mech-cut-btn transition-all duration-200">
+          <i class="fa-solid fa-terminal text-mech-cyan text-xs"></i>
+          <span>サークル仕様を見る</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a href="#about" aria-label="Scroll to About Section" 
+       class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-mech-steel hover:text-mech-cyan transition-colors font-tech z-20">
+      <span class="text-[10px] font-mono tracking-widest uppercase">// SCROLL TO EXPLORE</span>
+      <div class="w-5 h-7 border border-mech-border bg-mech-dark flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-mech-cyan animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= 3. 概要セクション (About - #about) ================= -->
+  <section id="about" class="relative py-28 sm:py-36 px-4 sm:px-6 lg:px-8 border-t border-mech-border">
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-5xl font-tech font-bold tracking-tight text-white flex items-baseline gap-3">
+            <span class="text-mech-cyan">01</span>
+            <span>概要</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- サークル紹介カード -->
+        <div class="lg:col-span-7 mech-panel mech-cut-corners p-6 sm:p-9 flex flex-col justify-between parallax-card-odd shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-mech-border text-xs font-tech">
+              <span class="inline-flex items-center gap-2 px-3 py-1 bg-mech-cyan/10 border border-mech-cyan/30 text-mech-cyan">
+                <i class="fa-solid fa-certificate text-xs"></i>
+                <span>関西大学 学部届出団体（公認サークル）</span>
+              </span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-tech font-bold text-white mb-6 leading-tight">
+              同じ学生の仲間と挑む、<br class="hidden sm:inline">
+              確かな技術と実践的プロダクト開発
             </h3>
-            <p class="text-slate-300 text-xs leading-relaxed">
-              <strong class="text-white">Versear</strong>は2021年設立のプログラミングサークル。
 
-
-            <p class="text-slate-300 text-xs leading-relaxed">
-              週1回、空きコマを利用してグループごとに楽しく活動を行なっています。
-頼れる先輩メンターが丁寧に教えてくれるので、初心者からでも無理なくスキルアップできます。
-            </p>
-            <p class="text-slate-300 text-xs leading-relaxed">
-              個人での学習だけでなく、実際に依頼を受けてシステムやWebサイトなどを作る「リアルな開発経験」ができるのも魅力のひとつ。仲間と一緒に楽しくモノづくりを始めてみませんか？
-            </p>
+            <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+              <p class="flex items-start gap-3">
+                <span class="text-mech-cyan font-mono text-sm mt-1">&gt;&gt;</span>
+                <span>
+                  Versearは<strong class="text-white font-semibold">2021年に設立された関西大学学部届出団体（公認サークル）</strong>です。
+                </span>
+              </p>
+              <p class="flex items-start gap-3">
+                <span class="text-mech-cyan font-mono text-sm mt-1">&gt;&gt;</span>
+                <span>
+                  活動は<strong class="text-mech-cyan font-semibold">週に1度、自分で決めた空きコマでチームで活動を行なっており</strong>、頼れる<strong class="text-white font-semibold">同じ学生のメンターにたくさんのことを教えてもらえる環境</strong>が整っています。
+                </span>
+              </p>
+              <p class="text-slate-400 text-xs sm:text-sm pl-7">
+                ほとんどが初心者なので、同期とともに成長できます。
+              </p>
+            </div>
           </div>
         </div>
 
-        <!-- Grade Distribution Chart Block -->
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-users text-purple-400"></i>
-              メンバー構成
+        <!-- メンバー構成カード（男女比: 男=青 / 女=赤） -->
+        <div class="lg:col-span-5 mech-panel mech-cut-corners p-6 sm:p-9 flex flex-col justify-between parallax-card-even shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-mech-border">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-users-gear text-mech-cyan"></i>
+                <h3 class="text-lg font-tech font-bold text-white">メンバー構成</h3>
+              </div>
+              <div class="px-3 py-1 bg-mech-surface border border-mech-cyan text-mech-cyan text-xs font-tech font-bold tracking-wider">
+                総在籍数: <span class="text-white">?名 在籍</span>
+              </div>
+            </div>
+
+            <!-- 凡例インジケーター（男: 青 / 女: 赤） -->
+            <div class="flex items-center justify-end gap-5 text-[11px] font-tech text-slate-300 mb-4">
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-2 bg-blue-500 inline-block"></span>
+                <span class="text-blue-400 font-medium">男性</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-2 bg-red-500 inline-block"></span>
+                <span class="text-red-400 font-medium">女性</span>
+              </span>
+            </div>
+
+            <!-- 1〜4回生ごとの学年別構成および男女比表示（バーグラフUI） -->
+            <div class="space-y-4 font-tech">
+              
+              <!-- 1回生 -->
+              <div class="p-3 bg-mech-black/60 border border-mech-border/70 hover:border-mech-cyan/50 transition-colors">
+                <div class="flex justify-between items-center mb-1.5 text-xs">
+                  <span class="font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-mech-cyan"></span>
+                    <span>1回生: <span class="text-mech-cyan">?名</span></span>
+                  </span>
+                  <span class="font-mono text-[11px]">［<span class="text-blue-400">男?名</span> / <span class="text-red-400">女?名</span>］</span>
+                </div>
+                <div class="w-full h-3 bg-mech-surface border border-mech-border/80 flex overflow-hidden p-[1px]">
+                  <div class="h-full bg-blue-500 transition-all duration-700 member-bar" style="width: 65%" title="男性比率"></div>
+                  <div class="h-full bg-red-500 transition-all duration-700 member-bar" style="width: 35%" title="女性比率"></div>
+                </div>
+              </div>
+
+              <!-- 2回生 -->
+              <div class="p-3 bg-mech-black/60 border border-mech-border/70 hover:border-mech-cyan/50 transition-colors">
+                <div class="flex justify-between items-center mb-1.5 text-xs">
+                  <span class="font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-mech-cyan"></span>
+                    <span>2回生: <span class="text-mech-cyan">?名</span></span>
+                  </span>
+                  <span class="font-mono text-[11px]">［<span class="text-blue-400">男?名</span> / <span class="text-red-400">女?名</span>］</span>
+                </div>
+                <div class="w-full h-3 bg-mech-surface border border-mech-border/80 flex overflow-hidden p-[1px]">
+                  <div class="h-full bg-blue-500 transition-all duration-700 member-bar" style="width: 70%" title="男性比率"></div>
+                  <div class="h-full bg-red-500 transition-all duration-700 member-bar" style="width: 30%" title="女性比率"></div>
+                </div>
+              </div>
+
+              <!-- 3回生 -->
+              <div class="p-3 bg-mech-black/60 border border-mech-border/70 hover:border-mech-cyan/50 transition-colors">
+                <div class="flex justify-between items-center mb-1.5 text-xs">
+                  <span class="font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-mech-cyan"></span>
+                    <span>3回生: <span class="text-mech-cyan">?名</span></span>
+                  </span>
+                  <span class="font-mono text-[11px]">［<span class="text-blue-400">男?名</span> / <span class="text-red-400">女?名</span>］</span>
+                </div>
+                <div class="w-full h-3 bg-mech-surface border border-mech-border/80 flex overflow-hidden p-[1px]">
+                  <div class="h-full bg-blue-500 transition-all duration-700 member-bar" style="width: 60%" title="男性比率"></div>
+                  <div class="h-full bg-red-500 transition-all duration-700 member-bar" style="width: 40%" title="女性比率"></div>
+                </div>
+              </div>
+
+              <!-- 4回生 -->
+              <div class="p-3 bg-mech-black/60 border border-mech-border/70 hover:border-mech-cyan/50 transition-colors">
+                <div class="flex justify-between items-center mb-1.5 text-xs">
+                  <span class="font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-mech-cyan"></span>
+                    <span>4回生: <span class="text-mech-cyan">?名</span></span>
+                  </span>
+                  <span class="font-mono text-[11px]">［<span class="text-blue-400">男?名</span> / <span class="text-red-400">女?名</span>］</span>
+                </div>
+                <div class="w-full h-3 bg-mech-surface border border-mech-border/80 flex overflow-hidden p-[1px]">
+                  <div class="h-full bg-blue-500 transition-all duration-700 member-bar" style="width: 75%" title="男性比率"></div>
+                  <div class="h-full bg-red-500 transition-all duration-700 member-bar" style="width: 25%" title="女性比率"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 4. 活動セクション (Activities - #activities) ================= -->
+  <section id="activities" class="relative py-28 sm:py-36 px-4 sm:px-6 lg:px-8 border-t border-mech-border bg-mech-dark/40">
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-5xl font-tech font-bold tracking-tight text-white flex items-baseline gap-3">
+            <span class="text-mech-cyan">02</span>
+            <span>活動</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Project 1: とどねちゃん構想 -->
+        <div class="mech-panel mech-cut-corners p-7 sm:p-8 flex flex-col justify-between group parallax-card-odd shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-mech-border font-tech text-xs">
+              <span class="px-2.5 py-0.5 bg-mech-cyan/15 border border-mech-cyan/40 text-mech-cyan font-mono">
+              No.01
+              </span>
+              <div class="w-8 h-8 bg-mech-surface border border-mech-border group-hover:border-mech-cyan flex items-center justify-center text-mech-cyan transition-colors">
+                <i class="fa-solid fa-microphone-lines text-sm"></i>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-tech font-bold text-white mb-3 group-hover:text-mech-cyan transition-colors">
+              とどねちゃん構想
             </h3>
-            <div class="text-right">
-              <span class="text-xl font-bold text-white font-display">??</span>
-              <span class="text-xs text-slate-400">名 在籍</span>
-            </div>
-          </div>
-
-          <div class="space-y-3 text-xs">
-            <div class="space-y-1">
-              <div class="flex justify-between font-medium text-slate-300">
-                <span>1年生</span>
-                <span class="text-cyan-400 font-mono">??名</span>
-              </div>
-              <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-cyan-400 h-full w-[40%] rounded-full"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex justify-between font-medium text-slate-300">
-                <span>2年生</span>
-                <span class="text-purple-400 font-mono">??名</span>
-              </div>
-              <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-purple-400 h-full w-[35%] rounded-full"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex justify-between font-medium text-slate-300">
-                <span>3年生</span>
-                <span class="text-pink-400 font-mono">??名</span>
-              </div>
-              <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-pink-400 h-full w-[15%] rounded-full"></div>
-              </div>
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex justify-between font-medium text-slate-300">
-                <span>4年生</span>
-                <span class="text-amber-400 font-mono">??名</span>
-              </div>
-              <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-amber-400 h-full w-[10%] rounded-full"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="text-[10px] text-slate-500 font-mono text-right pt-1">
-            2026.09 更新
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 活動 Section -->
-    <section id="activities" class="space-y-6">
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">02</span>
-        <h2 class="text-2xl font-bold text-white tracking-tight">活動</h2>
-        <div class="h-px bg-white/10 flex-1 ml-2"></div>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-4">
-        <!-- Activity Card 1 -->
-        <div class="glass-card p-5 rounded-2xl space-y-2">
-          <h3 class="text-sm font-bold text-white">とどねちゃん構想</h3>
-          <p class="text-xs text-slate-400">VDLのキャラクターである「夢影トドネ」が、A棟事務室前でサイネージ越しに
-音声案内を行うシステムの制作をVersearとVDL が共同で取り組むプロジェクト</p>
-        </div>
-
-        <!-- Activity Card 2 -->
-        <div class="glass-card p-5 rounded-2xl space-y-2">
-          <h3 class="text-sm font-bold text-white">学食改修</h3>
-          <p class="text-xs text-slate-400">学食の改修にあたり、食券のシステムを導入する予定。</p>
-        </div>
-
-        <!-- Activity Card 3 -->
-        <div class="glass-card p-5 rounded-2xl space-y-2">
-          <h3 class="text-sm font-bold text-white">学部公認団体HP開発</h3>
-          <p class="text-xs text-slate-400">このWebサイト</p>
-        </div>
-
-        <!-- Activity Card 4 -->
-        <div class="glass-card p-5 rounded-2xl space-y-2">
-          <h3 class="text-sm font-bold text-white">シャトルバス予約システム</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            関西大学総合情報学部の生徒が高槻キャンパスからJR高槻駅を行き来する際に利用できるシャトルバスの予約をするシステム
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- 03 参加・お問い合わせ Section -->
-    <section id="join" class="space-y-6">
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-pink-500/10 text-pink-400 border border-pink-500/20">04</span>
-        <h2 class="text-2xl font-bold text-white tracking-tight">参加・お問い合わせ</h2>
-        <div class="h-px bg-white/10 flex-1 ml-2"></div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Contact Links -->
-        <div class="space-y-4">
-          <div class="glass-card p-6 rounded-2xl space-y-4">
-            <h3 class="text-sm font-bold text-white">一緒につくろう</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              質問等もお気軽にご連絡ください。
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+              高槻キャンパスのオフィス事務室前に設置することを想定し、関西大学総合情報学部のキャラクター「とどねちゃん」を用いた音声案内システムを製作。
             </p>
+          </div>
+        </div>
 
-            <div class="space-y-2">
-              <a href="https://x.com/Versear_Sojo?s=20" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
-                <span class="flex items-center gap-2">
-                  <i class="fa-brands fa-x-twitter"></i> X
-                </span>
-                <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
-              </a>
+        <!-- Project 2: VersearのHP開発 -->
+        <div class="mech-panel mech-cut-corners p-7 sm:p-8 flex flex-col justify-between group parallax-card-even shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
 
-              <a href="https://www.instagram.com/kandai_versear/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
-                <span class="flex items-center gap-2">
-                  <i class="fa-brands fa-instagram text-pink-400"></i> Instagram
-                </span>
-                <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
-              </a>
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-mech-border font-tech text-xs">
+              <span class="px-2.5 py-0.5 bg-mech-cyan/15 border border-mech-cyan/40 text-mech-cyan font-mono">
+                No.02
+              </span>
+              <div class="w-8 h-8 bg-mech-surface border border-mech-border group-hover:border-mech-cyan flex items-center justify-center text-mech-cyan transition-colors">
+                <i class="fa-solid fa-code text-sm"></i>
+              </div>
+            </div>
 
-              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
-                <span class="flex items-center gap-2">
-                  <i class="fa-brands fa-discord text-indigo-400"></i> Discord
-                </span>
-                <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
-              </a>
+            <h3 class="text-2xl font-tech font-bold text-white mb-3 group-hover:text-mech-cyan transition-colors">
+              VersearのHP開発
+            </h3>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+              このWebサイトを製作。サークル内外への情報発信を目的としています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 3: 学食改修 -->
+        <div class="mech-panel mech-cut-corners p-7 sm:p-8 flex flex-col justify-between group parallax-card-odd shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-mech-border font-tech text-xs">
+              <span class="px-2.5 py-0.5 bg-mech-cyan/15 border border-mech-cyan/40 text-mech-cyan font-mono">
+                No.03
+              </span>
+              <div class="w-8 h-8 bg-mech-surface border border-mech-border group-hover:border-mech-cyan flex items-center justify-center text-mech-cyan transition-colors">
+                <i class="fa-solid fa-ticket text-sm"></i>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-tech font-bold text-white mb-3 group-hover:text-mech-cyan transition-colors">
+              学食改修
+            </h3>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+              学食の改修にあたり、食券のシステムを導入する予定。混雑ピーク時の導線最適化プロジェクトです。
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 4: シャトルバス予約システム -->
+        <div class="mech-panel mech-cut-corners p-7 sm:p-8 flex flex-col justify-between group parallax-card-even shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-mech-border font-tech text-xs">
+              <span class="px-2.5 py-0.5 bg-mech-cyan/15 border border-mech-cyan/40 text-mech-cyan font-mono">
+                No.04
+              </span>
+              <div class="w-8 h-8 bg-mech-surface border border-mech-border group-hover:border-mech-cyan flex items-center justify-center text-mech-cyan transition-colors">
+                <i class="fa-solid fa-bus text-sm"></i>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-tech font-bold text-white mb-3 group-hover:text-mech-cyan transition-colors">
+              シャトルバス予約システム
+            </h3>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+              関西大学総合情報学部の生徒が高槻キャンパスからJR高槻駅を行き来する際に利用できるシャトルバスの予約をするシステム。通学の円滑化と確実な座席確保をサポートします。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 5. 参加セクション (Join - #join) ================= -->
+  <section id="join" class="relative py-28 sm:py-36 px-4 sm:px-6 lg:px-8 border-t border-mech-border">
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-5xl font-tech font-bold tracking-tight text-white flex items-baseline gap-3">
+            <span class="text-mech-cyan">03</span>
+            <span>参加</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left: Activity Base & Discord CTA -->
+        <div class="lg:col-span-5 mech-panel mech-cut-corners p-7 sm:p-8 flex flex-col justify-between shadow-panel-deep">
+          <div class="absolute top-2 left-2 mech-bolt"></div>
+          <div class="absolute top-2 right-2 mech-bolt"></div>
+          <div class="absolute bottom-2 left-2 mech-bolt"></div>
+          <div class="absolute bottom-2 right-2 mech-bolt"></div>
+
+          <div class="space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-mech-surface border border-mech-border text-mech-cyan text-xs font-mono mb-3">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>PRIMARY_FACILITY</span>
+              </div>
+              <h3 class="text-2xl font-tech font-bold text-white mb-2">活動拠点</h3>
+              <p class="text-lg font-tech font-bold text-mech-cyan flex items-center gap-2">
+                <span>関西大学高槻キャンパス F棟</span>
+              </p>
+              <p class="text-xs font-mono text-slate-400 mt-1">
+                〒569-1052 大阪府高槻市霊仙寺町２丁目１−１ F棟 ネットワーキング研究センター
+              </p>
+            </div>
+
+            <div class="p-4 bg-mech-black/70 border border-mech-border space-y-2 text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+              <p class="flex items-start gap-2">
+                <span class="text-mech-cyan font-mono">&gt;</span>
+                <span>学部・学科・回生不問。未経験者から競技プログラミング・Web開発経験者まで歓迎。</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <span class="text-mech-cyan font-mono">&gt;</span>
+                <span>週1回の活動日に加え、Discord上でいつでも質問や雑談ができるオープンな体制です。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-mech-border">
+            <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-3 px-6 py-4.5 bg-gradient-to-r from-mech-cyan via-[#38bdf8] to-white text-black font-tech font-bold text-base tracking-wider mech-cut-btn shadow-cyan-glow hover:shadow-cyan-intense transition-all duration-300 transform hover:-translate-y-0.5 group">
+              <i class="fa-brands fa-discord text-xl text-black"></i>
+              <span>参加する (Discord)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs transition-transform group-hover:translate-x-1"></i>
+            </a>
+            <div class="flex items-center justify-between text-[11px] font-mono text-mech-steel mt-2.5 px-1">
             </div>
           </div>
         </div>
 
-        <!-- Campus Location Card -->
-        <div class="glass-card p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">活動拠点</span>
-            </div>
-            <h3 class="text-base font-bold text-white">関西大学 高槻キャンパス F棟</h3>
-            <p class="text-xs text-slate-400 font-mono">大阪府高槻市霊仙寺町２丁目１−１</p>
+        <!-- Right: Google Map (Dark Mode) -->
+        <div class="lg:col-span-7 mech-panel mech-cut-corners p-3 sm:p-4 flex flex-col justify-between shadow-panel-deep min-h-[380px]">
+          <div class="flex items-center justify-between px-3 py-2 border-b border-mech-border text-xs font-mono text-slate-400 mb-2">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 bg-mech-cyan animate-pulse"></span>
+              <span>GEOLOCATION: 34.878085, 135.575543 (F-BLDG)</span>
+            </span>
           </div>
 
-          <!-- Map Display -->
-          <div class="w-full h-40 rounded-xl bg-slate-900 border border-white/10 overflow-hidden relative group flex items-center justify-center">
-            <iframe
-              src="https://maps.google.com/maps?q=34.878085,135.575543&z=16&output=embed"
-              width="100%"
-              height="300"
-              style="border:0; border-radius: 12px;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
+          <div class="relative w-full flex-1 rounded overflow-hidden dark-map border border-mech-border min-h-[340px]">
+            <iframe 
+              src="https://maps.google.com/maps?q=34.878085,135.575543&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed" 
+              width="100%" 
+              height="100%" 
+              style="border:0; position:absolute; inset:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="関西大学高槻キャンパス F棟周辺マップ">
             </iframe>
-            <div class="absolute bottom-2 right-2">
-              <a href="https://maps.app.goo.gl/9Bd5QHCWWYaSTbXj6" target="_blank" class="px-3 py-1 rounded-lg bg-black/80 text-white text-[10px] font-bold border border-white/20 backdrop-blur-md transition flex items-center gap-1">
-                <i class="fa-solid fa-map-location-dot text-cyan-400"></i> 地図を開く
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 6. フッター (Footer) ================= -->
+  <footer class="relative bg-mech-dark border-t border-mech-border pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-tech">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-mech-border">
+        
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-mech-surface border border-mech-cyan flex items-center justify-center text-mech-cyan mech-cut-corners">
+              <i class="fa-solid fa-terminal text-xs"></i>
+            </div>
+            <span class="text-2xl font-bold tracking-wider text-white">Versear</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-400 font-sans leading-relaxed max-w-lg">
+            関西大学プログラミングサークル Versear<br>
+          </p>
+
+          <div class="pt-2 text-xs font-mono text-slate-400 flex items-start gap-2">
+            <i class="fa-solid fa-location-arrow text-mech-cyan shrink-0 mt-0.5"></i>
+            <span>〒569-1052 大阪府高槻市霊仙寺町２丁目１−１ F棟 ネットワーキング研究センター</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono text-mech-steel tracking-widest uppercase mb-4">
+              // EXTERNAL LINKS & NETWORK
+            </div>
+            
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.instagram.com/kandai_versear/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-4 py-2.5 bg-mech-surface border border-mech-border hover:border-mech-cyan text-slate-300 hover:text-white transition-all text-xs mech-cut-btn">
+                <i class="fa-brands fa-instagram text-sm text-pink-400"></i>
+                <span>Instagram</span>
+              </a>
+
+              <a href="https://x.com/Versear_Sojo?s=20" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-4 py-2.5 bg-mech-surface border border-mech-border hover:border-mech-cyan text-slate-300 hover:text-white transition-all text-xs mech-cut-btn">
+                <i class="fa-brands fa-x-twitter text-sm text-slate-200"></i>
+                <span>X (Twitter)</span>
+              </a>
+
+              <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-4 py-2.5 bg-mech-surface border border-mech-border hover:border-mech-cyan text-slate-300 hover:text-white transition-all text-xs mech-cut-btn">
+                <i class="fa-brands fa-discord text-sm text-mech-cyan"></i>
+                <span>Discord</span>
               </a>
             </div>
           </div>
         </div>
 
       </div>
-    </section>
 
-  </main>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-4">
+        <p>© Versear 関西大学プログラミングサークル</p>
+        
+        <div class="flex items-center gap-6 font-tech">
+          <a href="#about" class="hover:text-mech-cyan transition-colors">01 概要</a>
+          <a href="#activities" class="hover:text-mech-cyan transition-colors">02 活動</a>
+          <a href="#join" class="hover:text-mech-cyan transition-colors">03 参加</a>
+          <a href="#" class="text-mech-cyan hover:underline">PAGE_TOP ▲</a>
+        </div>
+      </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-[#06070d] py-6 px-4 text-center text-xs text-slate-500 flex items-center justify-between max-w-6xl mx-auto w-full">
-    <div class="font-bold text-slate-300 font-display">Versear</div>
-    <div>&copy; 2026 Versear 関西大学プログラミングサークル</div>
+    </div>
   </footer>
 
+  <!-- ================= JAVASCRIPT: ENHANCED MECHANICAL PARALLAX ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (isOpen) {
+          mobileMenu.classList.add('hidden');
+          menuIcon.className = 'fa-solid fa-bars-staggered text-lg';
+          menuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.className = 'fa-solid fa-xmark text-lg';
+          menuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      menuBtn.addEventListener('click', toggleMobileMenu);
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      // 2. GSAP & ScrollTrigger Dynamic Mechanical Parallax System
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Gear 1
+        gsap.to('#gear-large-top-left', {
+          rotation: 360,
+          y: 420,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.5
+          }
+        });
+
+        // Gear 2
+        gsap.to('#gear-mid-top-right', {
+          rotation: -480,
+          y: -280,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.2
+          }
+        });
+
+        // Gyroscope Center Dial
+        gsap.to('#gyro-center', {
+          rotation: 180,
+          scale: 1.15,
+          y: 200,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 2
+          }
+        });
+
+        // Gear Train Bottom-Left
+        gsap.to('#gear-train-bottom-left', {
+          rotation: 540,
+          y: -360,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1
+          }
+        });
+
+        // Circuit Traces
+        gsap.to('#circuit-traces', {
+          y: -180,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.4
+          }
+        });
+
+        // Deep Grid
+        gsap.to('#layer-grid', {
+          yPercent: 15,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1
+          }
+        });
+
+        // Ambient Spheres
+        gsap.to('#ambient-cyan-1', {
+          y: 300,
+          x: 80,
+          ease: 'none',
+          scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2.2 }
+        });
+        gsap.to('#ambient-blue-2', {
+          y: -320,
+          x: -100,
+          ease: 'none',
+          scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2.5 }
+        });
+
+        // Floating HUD Markers
+        gsap.to('#hud-marker-1', {
+          y: 160,
+          ease: 'none',
+          scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1 }
+        });
+        gsap.to('#hud-marker-2', {
+          y: -220,
+          ease: 'none',
+          scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.3 }
+        });
+
+        // --- HERO SECTION PARALLAX (中央タイポグラフィの滑らかな沈み込み) ---
+        gsap.to('#hero-text-container', {
+          y: -50,
+          opacity: 0.65,
+          scale: 0.98,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.2
+          }
+        });
+
+        // --- CONTENT CARDS PARALLAX DIFFERENTIALS ---
+        gsap.utils.toArray('.parallax-card-odd').forEach(card => {
+          gsap.fromTo(card, 
+            { y: 35 }, 
+            {
+              y: -35,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+              }
+            }
+          );
+        });
+
+        gsap.utils.toArray('.parallax-card-even').forEach(card => {
+          gsap.fromTo(card, 
+            { y: 55 }, 
+            {
+              y: -20,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.5
+              }
+            }
+          );
+        });
+
+        // Section Panel Reveal on Scroll
+        gsap.utils.toArray('.mech-panel').forEach(panel => {
+          gsap.from(panel, {
+            opacity: 0,
+            y: 35,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top 90%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        });
+
+        // Member Bar Animation on Scroll
+        ScrollTrigger.create({
+          trigger: '#about',
+          start: 'top 75%',
+          onEnter: () => {
+            gsap.from('.member-bar', {
+              scaleX: 0,
+              transformOrigin: 'left center',
+              duration: 1.2,
+              ease: 'power2.out',
+              stagger: 0.1
+            });
+          },
+          once: true
+        });
+
+      }
+
+      // 3. Interactive Mouse Parallax (マウス連動立体追従)
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          const mouseX = (e.clientX / window.innerWidth) - 0.5;
+          const mouseY = (e.clientY / window.innerHeight) - 0.5;
+
+          const gear1 = document.getElementById('gear-large-top-left');
+          const gear2 = document.getElementById('gear-mid-top-right');
+          const gyro = document.getElementById('gyro-center');
+
+          if (gear1) gear1.style.transform = `translate3d(${mouseX * 35}px, ${mouseY * 35}px, 0)`;
+          if (gear2) gear2.style.transform = `translate3d(${mouseX * -40}px, ${mouseY * -40}px, 0)`;
+          if (gyro) gyro.style.transform = `translate3d(calc(-50% + ${mouseX * 20}px), calc(-50% + ${mouseY * 20}px), 0)`;
+        });
+
+        // Interactive 3D Card Hover Tilt
+        document.querySelectorAll('.mech-panel').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4;
+            const rotateY = ((x - centerX) / centerX) * 4;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+    });
+  </script>
 </body>
 </html>
